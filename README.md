@@ -1,39 +1,27 @@
 ﻿# Terraform Docker Lab
 
-J'ai réalisé ce projet pour découvrir Terraform et apprendre à déployer une infrastructure automatiquement.
+Déploiement d'une petite infrastructure locale avec Terraform et Docker Desktop.
 
-## Fonctionnement
+Cette infrastructure comprend deux serveurs Nginx, un réseau Docker et un reverse proxy chargé de répartir les requêtes.
 
-L'infrastructure est composée de deux serveurs web Nginx et d'un reverse proxy. Les trois conteneurs communiquent sur un réseau Docker.
-
-Le reverse proxy répartit les requêtes entre les deux serveurs.
-
-## Technologies utilisées
-
-- Terraform
-- Docker
-- Nginx
-
-## Lancement
+## Déploiement
 
     terraform init
     terraform plan
     terraform apply
 
-Le service est accessible sur http://127.0.0.1:8090
+Le reverse proxy est accessible sur http://127.0.0.1:8090
 
-La configuration par défaut est prévue pour Docker Desktop sous Windows.
+## Vérification de la répartition de charge
 
-## Tests
+J'ai envoyé dix requêtes au reverse proxy. Chaque serveur a répondu cinq fois.
 
-J'ai testé la répartition des requêtes entre les deux serveurs, puis arrêté volontairement un conteneur pour vérifier que le service restait accessible.
+J'ai ensuite arrêté le premier serveur pour vérifier que le deuxième pouvait prendre le relais.
 
-J'ai ensuite redémarré le conteneur et vérifié que Terraform ne détectait aucune différence avec ma configuration.
+Les résultats sont disponibles dans docs/tests.md.
 
-## Arrêt de l'infrastructure
+## Suppression de l'infrastructure
 
     terraform destroy
 
-## Ce que j'ai appris
-
-Ce projet m'a permis de découvrir l'Infrastructure as Code, la gestion des conteneurs avec Terraform et le fonctionnement d'un load balancer.
+La configuration est prévue pour Docker Desktop sous Windows.
